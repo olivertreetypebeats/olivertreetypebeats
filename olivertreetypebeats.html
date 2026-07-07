@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oliver Tree Type Beats — Free Download</title>
+<meta name="description" content="Free Oliver Tree type beats by Cernetic. Download lo-fi alt-pop instrumentals. CC0 — no copyright, use freely." />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #07070f;
+    --surface: #0f0f1c;
+    --surface2: #16162a;
+    --accent: #a78bfa;
+    --accent2: #60a5fa;
+    --text: #ede9fe;
+    --muted: #6b6b8a;
+    --border: #1e1e35;
+    --font: 'Space Grotesk', sans-serif;
+    --mono: 'Space Mono', monospace;
+  }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; overflow-x: hidden; }
+
+  /* NAV */
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2rem; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: rgba(7,7,15,0.93);
+    backdrop-filter: blur(8px); z-index: 100;
+  }
+  .nav-logo { font-family: var(--mono); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.82rem; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; text-transform: uppercase; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero { padding: 5rem 2rem 4rem; max-width: 860px; margin: 0 auto; text-align: center; }
+  .hero-eyebrow {
+    font-family: var(--mono); font-size: 0.72rem; color: var(--accent);
+    letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after { content: ''; width: 40px; height: 1px; background: var(--accent); opacity: 0.4; }
+  .hero h1 { font-size: clamp(2.6rem, 7vw, 4.8rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.65; max-width: 520px; margin: 0 auto 2.5rem; }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--accent); color: #07070f; font-weight: 700;
+    font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 0.85rem 1.75rem; text-decoration: none; transition: background 0.15s, transform 0.1s;
+  }
+  .hero-cta:hover { background: #c4b5fd; transform: translateY(-1px); }
+  .hero-cta svg { width: 16px; height: 16px; }
+  .yt-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border); padding: 0.5rem 1rem;
+    font-family: var(--mono); font-size: 0.75rem; color: var(--muted);
+    text-decoration: none; margin-left: 1rem; transition: border-color 0.15s, color 0.15s;
+  }
+  .yt-badge:hover { border-color: var(--accent2); color: var(--accent2); }
+  .yt-badge svg { width: 16px; height: 16px; }
+
+  /* STATS */
+  .stats-bar { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; justify-content: center; }
+  .stat { padding: 1.5rem 2.5rem; text-align: center; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); display: block; }
+  .stat-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 0.25rem; }
+
+  /* BEATS */
+  .section { max-width: 960px; margin: 0 auto; padding: 4rem 2rem; }
+  .section-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+  .section-title { font-size: 0.72rem; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.15em; }
+  .section-count { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); }
+  .beat-list { display: flex; flex-direction: column; }
+  .beat-card {
+    display: grid; grid-template-columns: 56px 1fr auto auto;
+    align-items: center; gap: 1.25rem; padding: 1.1rem 1rem;
+    border-bottom: 1px solid var(--border); transition: background 0.12s;
+    cursor: pointer; background: transparent; border-left: 3px solid transparent;
+  }
+  .beat-card:hover { background: var(--surface); border-left-color: var(--accent); }
+  .beat-card.playing { background: var(--surface); border-left-color: var(--accent); }
+  .beat-num { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); text-align: center; }
+  .play-icon { display: none; color: var(--accent); justify-content: center; }
+  .beat-card:hover .beat-num-text, .beat-card.playing .beat-num-text { display: none; }
+  .beat-card:hover .play-icon, .beat-card.playing .play-icon { display: flex; }
+  .beat-info { min-width: 0; }
+  .beat-name { font-size: 0.95rem; font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 0.25rem; }
+  .beat-card.playing .beat-name { color: var(--accent); }
+  .beat-meta { display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+  .beat-tag { font-family: var(--mono); font-size: 0.65rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; background: var(--surface2); padding: 0.15rem 0.5rem; }
+  .beat-bpm { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
+  .beat-duration { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); min-width: 40px; text-align: right; }
+  .beat-actions { display: flex; gap: 0.5rem; align-items: center; }
+  .btn-dl {
+    display: flex; align-items: center; gap: 0.35rem;
+    background: transparent; border: 1px solid var(--accent); color: var(--accent);
+    font-family: var(--mono); font-size: 0.68rem; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 0.45rem 0.85rem;
+    cursor: pointer; text-decoration: none; transition: background 0.12s, color 0.12s;
+  }
+  .btn-dl:hover { background: var(--accent); color: #07070f; }
+  .btn-dl svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+  /* PLAYER */
+  .player-bar {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: #0d0d1e; border-top: 1px solid var(--border);
+    padding: 0.85rem 2rem; display: flex; align-items: center; gap: 1.5rem;
+    transform: translateY(100%); transition: transform 0.25s ease; z-index: 200;
+  }
+  .player-bar.visible { transform: translateY(0); }
+  .player-title { font-size: 0.8rem; font-weight: 500; min-width: 180px; }
+  .player-title span { display: block; font-family: var(--mono); font-size: 0.65rem; color: var(--muted); margin-top: 0.15rem; }
+  .player-controls { display: flex; align-items: center; gap: 0.75rem; flex: 1; }
+  .btn-play-pause {
+    width: 36px; height: 36px; background: var(--accent); color: #07070f;
+    border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; transition: background 0.12s;
+  }
+  .btn-play-pause:hover { background: #c4b5fd; }
+  .btn-play-pause svg { width: 16px; height: 16px; }
+  .progress-wrap { flex: 1; display: flex; align-items: center; gap: 0.75rem; }
+  .progress-track { flex: 1; height: 3px; background: var(--surface2); cursor: pointer; position: relative; }
+  .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s linear; pointer-events: none; }
+  .prog-time { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); white-space: nowrap; min-width: 32px; }
+  .yt-link-btn {
+    display: flex; align-items: center; gap: 0.4rem;
+    font-family: var(--mono); font-size: 0.68rem; color: var(--muted);
+    text-decoration: none; border: 1px solid var(--border); padding: 0.4rem 0.7rem;
+    transition: color 0.12s, border-color 0.12s; white-space: nowrap; flex-shrink: 0;
+  }
+  .yt-link-btn:hover { color: var(--accent2); border-color: var(--accent2); }
+  .yt-link-btn svg { width: 13px; height: 13px; }
+
+  /* COFFEE SECTION */
+  .coffee-section {
+    border-top: 1px solid var(--border);
+    padding: 3.5rem 2rem;
+    text-align: center;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .coffee-inner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.5rem 2rem;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .coffee-emoji { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .coffee-title {
+    font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; color: var(--text);
+  }
+  .coffee-sub {
+    font-size: 0.85rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.75rem;
+  }
+  .btn-coffee {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--accent2); color: #07070f; font-weight: 700;
+    font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0.85rem 1.75rem; text-decoration: none;
+    transition: background 0.15s, transform 0.1s; font-family: var(--font);
+  }
+  .btn-coffee:hover { background: #93c5fd; transform: translateY(-1px); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 2.5rem 2rem;
+    text-align: center; max-width: 960px; margin: 0 auto; margin-bottom: 80px;
+  }
+  .footer-text { font-size: 0.78rem; color: var(--muted); line-height: 1.8; }
+  .footer-text a { color: var(--accent); text-decoration: none; }
+  .footer-text a:hover { text-decoration: underline; }
+  .cc0-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    border: 1px solid var(--border); padding: 0.35rem 0.85rem;
+    font-family: var(--mono); font-size: 0.7rem; color: var(--muted);
+    margin-bottom: 1rem; letter-spacing: 0.05em;
+  }
+  .cc0-badge strong { color: var(--accent2); font-weight: 700; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 2.2rem; }
+    .stat { padding: 1rem 1.25rem; }
+    nav { padding: 1rem; }
+    .beat-card { grid-template-columns: 40px 1fr auto; }
+    .beat-duration { display: none; }
+    .player-bar { padding: 0.75rem 1rem; gap: 0.75rem; }
+    .player-title { min-width: 120px; }
+    .yt-link-btn span { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">olivertreetypebeats.com</div>
+  <ul class="nav-links">
+    <li><a href="#beats">Free beats</a></li>
+    <li><a href="https://www.youtube.com/@musicprod" target="_blank">YouTube</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <p class="hero-eyebrow">Free downloads · No login required</p>
+  <h1>Oliver Tree<br/><em>type beats</em></h1>
+  <p class="hero-sub">Lo-fi alt-pop instrumentals with that off-kilter, don't-care energy. Free to download for your music, content, and creative projects.</p>
+  <div>
+    <a href="#beats" class="hero-cta">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 2v10m0 0l-3-3m3 3l3-3M3 17v1a3 3 0 003 3h12a3 3 0 003-3v-1"/></svg>
+      Browse free beats
+    </a>
+    <a href="https://www.youtube.com/@musicprod" target="_blank" class="yt-badge">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-2.75A12.07 12.07 0 0012 3a12.07 12.07 0 00-3.82 1 4.83 4.83 0 01-3.77 2.7A12.1 12.1 0 003 12a12.1 12.1 0 001.41 5.31 4.83 4.83 0 013.77 2.7A12.07 12.07 0 0012 21a12.07 12.07 0 003.82-.94 4.83 4.83 0 013.77-2.75A12.1 12.1 0 0021 12a12.1 12.1 0 00-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+      Cernetic on YouTube
+    </a>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat"><span class="stat-num" id="beat-count">0</span><div class="stat-label">Free beats</div></div>
+  <div class="stat"><span class="stat-num">100%</span><div class="stat-label">Free download</div></div>
+  <div class="stat"><span class="stat-num">WAV</span><div class="stat-label">File format</div></div>
+</div>
+
+<section class="section" id="beats">
+  <div class="section-header">
+    <span class="section-title">All beats</span>
+    <span class="section-count" id="count-label">0 tracks</span>
+  </div>
+  <div class="beat-list" id="beat-list"></div>
+</section>
+
+<section class="coffee-section" id="support">
+  <div class="coffee-inner">
+    <span class="coffee-emoji">☕</span>
+    <div class="coffee-title">Buy me a coffee</div>
+    <p class="coffee-sub">
+      All beats are free — but if one helped you make something you're proud of,
+      a coffee keeps the studio lights on. Totally optional, always appreciated.
+    </p>
+    <!-- REPLACE the href below with your Buy Me a Coffee / Ko-fi / PayPal link -->
+    <a href="https://www.buymeacoffee.com/REPLACE_YOUR_USERNAME" target="_blank" class="btn-coffee">
+      ☕ &nbsp;Buy me a coffee
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="cc0-badge"><strong>CC0</strong> All beats are CC0 (public domain) unless stated otherwise</div>
+  <p class="footer-text">
+    All beats produced by <a href="https://www.youtube.com/@musicprod" target="_blank">Cernetic</a>.<br/>
+    CC0 means no copyright — use freely for any purpose, commercial or personal, no credit required.<br/>
+    If a beat carries a different license, it will be noted on the individual track.<br/>
+    <span style="color:#2a2a45; font-size:0.7rem; font-family:var(--mono); margin-top:0.75rem; display:block;">olivertreetypebeats.com</span>
+  </p>
+</footer>
+
+<!-- STICKY PLAYER BAR -->
+<div class="player-bar" id="player-bar">
+  <div class="player-title" id="player-title">
+    No beat selected
+    <span id="player-sub"></span>
+  </div>
+  <div class="player-controls">
+    <button class="btn-play-pause" id="btn-play-pause" aria-label="Play / pause">
+      <svg id="icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      <svg id="icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+    </button>
+    <div class="progress-wrap">
+      <span class="prog-time" id="time-cur">0:00</span>
+      <div class="progress-track" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <span class="prog-time" id="time-dur">0:00</span>
+    </div>
+  </div>
+  <a href="#" class="yt-link-btn" id="yt-beat-link" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-2.75A12.07 12.07 0 0012 3a12.07 12.07 0 00-3.82 1 4.83 4.83 0 01-3.77 2.7A12.1 12.1 0 003 12a12.1 12.1 0 001.41 5.31 4.83 4.83 0 013.77 2.7A12.07 12.07 0 0012 21a12.07 12.07 0 003.82-.94 4.83 4.83 0 013.77-2.75A12.1 12.1 0 0021 12a12.1 12.1 0 00-1.41-5.31zM10 15V9l5 3-5 3z"/></svg>
+    <span>Watch on YouTube</span>
+  </a>
+</div>
+
+<audio id="audio-player"></audio>
+
+<script>
+// =============================================================
+//  YOUR BEATS — fill in your real data here!
+//
+//  Each beat needs:
+//    name:     Title of the beat
+//    bpm:      Tempo (e.g. 96)
+//    key:      Musical key (e.g. "Cm")
+//    duration: Length as "M:SS" (e.g. "3:42")
+//    tags:     Array of genre/vibe tags (e.g. ["lo-fi", "alt-pop"])
+//    ytUrl:    Full YouTube URL for this specific video
+//    dlUrl:    Direct download URL for the WAV file
+//              (Google Drive tip: change /file/d/ID/view to /uc?export=download&id=ID)
+//    license:  Optional — omit for CC0, or add a note like "CC BY 4.0"
+// =============================================================
+const BEATS = [
+  {
+    id: 1,
+    name: "Dead Leaves",           // REPLACE with your beat name
+    bpm: 96,                        // REPLACE with your BPM
+    key: "Cm",                      // REPLACE with your key
+    duration: "3:42",               // REPLACE with your duration
+    tags: ["lo-fi", "alt-pop"],     // REPLACE with your tags
+    ytUrl: "https://www.youtube.com/watch?v=REPLACE_VIDEO_ID",  // REPLACE
+    dlUrl: "https://REPLACE_YOUR_DOWNLOAD_LINK_HERE",           // REPLACE
+  },
+  {
+    id: 2,
+    name: "Scooter Kid",
+    bpm: 108,
+    key: "Gm",
+    duration: "3:15",
+    tags: ["punk-pop", "trap"],
+    ytUrl: "https://www.youtube.com/watch?v=REPLACE_VIDEO_ID",
+    dlUrl: "https://REPLACE_YOUR_DOWNLOAD_LINK_HERE",
+  },
+  {
+    id: 3,
+    name: "California Dream",
+    bpm: 88,
+    key: "Am",
+    duration: "4:01",
+    tags: ["lo-fi", "chill"],
+    ytUrl: "https://www.youtube.com/watch?v=REPLACE_VIDEO_ID",
+    dlUrl: "https://REPLACE_YOUR_DOWNLOAD_LINK_HERE",
+  },
+  {
+    id: 4,
+    name: "Weird Kid",
+    bpm: 120,
+    key: "Dm",
+    duration: "3:28",
+    tags: ["alt-pop", "quirky"],
+    ytUrl: "https://www.youtube.com/watch?v=REPLACE_VIDEO_ID",
+    dlUrl: "https://REPLACE_YOUR_DOWNLOAD_LINK_HERE",
+  },
+  {
+    id: 5,
+    name: "Neon Mall",
+    bpm: 100,
+    key: "Em",
+    duration: "3:55",
+    tags: ["lo-fi", "synth"],
+    ytUrl: "https://www.youtube.com/watch?v=REPLACE_VIDEO_ID",
+    dlUrl: "https://REPLACE_YOUR_DOWNLOAD_LINK_HERE",
+  },
+  {
+    id: 6,
+    name: "Don't Care",
+    bpm: 92,
+    key: "Fm",
+    duration: "3:37",
+    tags: ["alt-pop", "sad"],
+    ytUrl: "https://www.youtube.com/watch?v=REPLACE_VIDEO_ID",
+    dlUrl: "https://REPLACE_YOUR_DOWNLOAD_LINK_HERE",
+  },
+  {
+    id: 7,
+    name: "Ghost Town",
+    bpm: 115,
+    key: "Bm",
+    duration: "4:14",
+    tags: ["dark", "trap"],
+    ytUrl: "https://www.youtube.com/watch?v=REPLACE_VIDEO_ID",
+    dlUrl: "https://REPLACE_YOUR_DOWNLOAD_LINK_HERE",
+  },
+  {
+    id: 8,
+    name: "Faded Polaroid",
+    bpm: 84,
+    key: "Cm",
+    duration: "3:50",
+    tags: ["lo-fi", "dreamy"],
+    ytUrl: "https://www.youtube.com/watch?v=REPLACE_VIDEO_ID",
+    dlUrl: "https://REPLACE_YOUR_DOWNLOAD_LINK_HERE",
+  },
+  // To add more beats: copy one block above, paste it here, update the id and fields.
+  // Make sure to add a comma after the closing } of the beat above this one.
+];
+// =============================================================
+
+let currentId = null, isPlaying = false, fakeProgress = 0, fakeInterval = null;
+const audio = document.getElementById("audio-player");
+const playerBar = document.getElementById("player-bar");
+const playerTitle = document.getElementById("player-title");
+const playerSub = document.getElementById("player-sub");
+const btnPlayPause = document.getElementById("btn-play-pause");
+const iconPlay = document.getElementById("icon-play");
+const iconPause = document.getElementById("icon-pause");
+const progressFill = document.getElementById("progress-fill");
+const timeCur = document.getElementById("time-cur");
+const timeDur = document.getElementById("time-dur");
+const ytBeatLink = document.getElementById("yt-beat-link");
+
+function fmt(s) {
+  return Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+}
+
+function setPlaying(v) {
+  isPlaying = v;
+  iconPlay.style.display = v ? "none" : "block";
+  iconPause.style.display = v ? "block" : "none";
+}
+
+function startFakeProgress(beat) {
+  // NOTE: This simulates playback progress visually.
+  // For real audio preview, replace this with audio.src = beat.previewUrl
+  // and wire the timeupdate / ended events to the progress bar instead.
+  clearInterval(fakeInterval);
+  fakeProgress = 0;
+  const p = beat.duration.split(":");
+  const total = parseInt(p[0]) * 60 + parseInt(p[1] || 0);
+  timeDur.textContent = fmt(total);
+  fakeInterval = setInterval(() => {
+    if (!isPlaying) return;
+    fakeProgress++;
+    if (fakeProgress >= total) { fakeProgress = 0; setPlaying(false); }
+    progressFill.style.width = (fakeProgress / total * 100) + "%";
+    timeCur.textContent = fmt(fakeProgress);
+  }, 1000);
+}
+
+function selectBeat(beat) {
+  document.querySelectorAll(".beat-card").forEach(c => c.classList.remove("playing"));
+  document.getElementById("card-" + beat.id).classList.add("playing");
+  currentId = beat.id;
+  playerTitle.childNodes[0].textContent = beat.name;
+  playerSub.textContent = beat.bpm + " bpm · " + beat.key + " · " + beat.tags.join(", ");
+  ytBeatLink.href = beat.ytUrl;
+  playerBar.classList.add("visible");
+  setPlaying(true);
+  startFakeProgress(beat);
+}
+
+// Render beat list
+document.getElementById("beat-list").innerHTML = BEATS.map((b, i) => `
+  <div class="beat-card" id="card-${b.id}" data-id="${b.id}">
+    <div class="beat-num">
+      <span class="beat-num-text">${String(i + 1).padStart(2, "0")}</span>
+      <span class="play-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+    </div>
+    <div class="beat-info">
+      <div class="beat-name">${b.name}${b.license ? ' <span class="beat-tag" style="color:var(--accent2);border-color:var(--accent2);">' + b.license + '</span>' : ''}</div>
+      <div class="beat-meta">
+        ${b.tags.map(t => `<span class="beat-tag">${t}</span>`).join("")}
+        <span class="beat-bpm">${b.bpm} bpm · ${b.key}</span>
+      </div>
+    </div>
+    <div class="beat-duration">${b.duration}</div>
+    <div class="beat-actions">
+      <a class="btn-dl" href="${b.dlUrl}" download onclick="event.stopPropagation()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 2v10m0 0l-3-3m3 3l3-3M3 17v1a3 3 0 003 3h12a3 3 0 003-3v-1"/>
+        </svg>
+        Free DL
+      </a>
+    </div>
+  </div>
+`).join("");
+
+BEATS.forEach(b => {
+  document.getElementById("card-" + b.id).addEventListener("click", () => selectBeat(b));
+});
+
+btnPlayPause.addEventListener("click", () => {
+  if (currentId !== null) setPlaying(!isPlaying);
+});
+
+document.getElementById("progress-track").addEventListener("click", e => {
+  if (!currentId) return;
+  const beat = BEATS.find(b => b.id === currentId);
+  const p = beat.duration.split(":");
+  const total = parseInt(p[0]) * 60 + parseInt(p[1] || 0);
+  const rect = e.currentTarget.getBoundingClientRect();
+  fakeProgress = Math.floor((e.clientX - rect.left) / rect.width * total);
+  progressFill.style.width = (fakeProgress / total * 100) + "%";
+  timeCur.textContent = fmt(fakeProgress);
+  setPlaying(true);
+});
+
+// Update counts
+document.getElementById("beat-count").textContent = BEATS.length;
+document.getElementById("count-label").textContent = BEATS.length + " tracks";
+</script>
+</body>
+</html>
